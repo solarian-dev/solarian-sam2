@@ -3,9 +3,11 @@ name = "solarian-sam2"
 version = "0.1.0"
 description = "Click-to-track bounding boxes for Solarian observations, served by SAM 2"
 authors = [
-    {name = "Solarian Contributors", email = "solarian@example.com"}
+    {name = "Raul Garreta", email = "raul@solarian.dev"}
 ]
 readme = "README.md"
+license = {text = "Apache-2.0"}
+classifiers = ["License :: OSI Approved :: Apache Software License"]
 requires-python = ">=3.10"
 # The processor side runs wherever the bbox field is computed (relay or
 # robot), so it needs only what solarian core already ships.

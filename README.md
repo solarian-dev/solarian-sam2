@@ -213,3 +213,12 @@ with no body tracks it; a video the server lost is a 404. One connection to
 Modal carries ~0.6 MB/s, so sending an episode's ~4.5 MB with its track took
 longer than an L40S tracks it. The op instead uploads the next 8 episodes
 while one is tracked, 4 at a time (~2.2 MB/s together), and names them.
+
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 PrimaryKey Inc. See
+[NOTICE](NOTICE). SAM 2 and its checkpoints are installed separately and keep
+their own licenses.
+
+Solarian and the Solarian logo are trademarks of PrimaryKey Inc. See the
+[trademark policy](https://github.com/solarian-dev/solarian/blob/main/TRADEMARKS.md).
