@@ -94,7 +94,7 @@ The StatusBoard shows `SAM2 tracker call (ms)` and `SAM2 tracker age (ms)`.
 The `track` op writes `episodes/<n>/targets/<camera>.npz` into a new version of
 a session: a `bbox` per row (x0, y0, x1, y1 in video pixels, -1 where the
 object is lost) and, unless `mask=false`, its bit-packed `mask`. That is what
-`solarian-umi-skill` trains a target-conditioned policy on.
+`solarian-umi` trains a target-conditioned policy on.
 
 An episode is tracked when it has a prompt, a point on the object or a box
 around it on one frame (`frame: -1` is the last). `prompt` applies to every
@@ -216,8 +216,8 @@ while one is tracked, 4 at a time (~2.2 MB/s together), and names them.
 
 ## License
 
-[Apache License 2.0](LICENSE). Copyright 2026 PrimaryKey Inc. See
-[NOTICE](NOTICE). SAM 2 and its checkpoints are installed separately and keep
+[Apache License 2.0](https://github.com/solarian-dev/solarian-sam2/blob/main/LICENSE). Copyright 2026 PrimaryKey Inc. See
+[NOTICE](https://github.com/solarian-dev/solarian-sam2/blob/main/NOTICE). SAM 2 and its checkpoints are installed separately and keep
 their own licenses.
 
 Solarian and the Solarian logo are trademarks of PrimaryKey Inc. See the

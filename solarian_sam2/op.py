@@ -2,7 +2,7 @@
 
 The offline face of the same :class:`~solarian_sam2.model.Sam2Tracker`
 the ``sam2-tracker`` service runs live. Writes ``targets/<camera>.npz`` as
-solarian_umi_skill's ``write_targets`` does, which ``load_session_replay_buffer``
+solarian_umi's ``write_targets`` does, which ``load_session_replay_buffer``
 trains on once every episode has it:
 
 * ``bbox``: (T, 4) float32 x0, y0, x1, y1 in video pixels, -1 where the object is lost;
@@ -26,7 +26,7 @@ import cv2
 import numpy as np
 from pydantic import BaseModel, Field, model_validator
 
-from solarian.core.recording.archive import targets_bytes, video_member
+from solarian.core.recording.archive import video_member
 from solarian.datasets import Cancelled, DatasetOp, Episode, EpisodeOut, OpContext, OpKind, Resources
 from solarian.datasets.video import decode
 from solarian_sam2.client import Sam2TrackerClient
@@ -378,7 +378,4 @@ class TrackOp(DatasetOp):
             seen = boxes[boxes[:, 0] >= 0]
             area = (seen[:, 2] - seen[:, 0]) * (seen[:, 3] - seen[:, 1]) / (self.width * self.height)
             coverage["box_area"] = round(float(np.median(area)), 4)
-        return episode.derive(
-            {f"targets/{self.camera}.npz": targets_bytes(**arrays)},
-            targets={**episode.meta.get("targets", {}), self.camera: coverage},
-        )
+        return episode.derive_targets(self.camera, arrays, replaces=("bbox", "mask", "mask_width"), coverage=coverage)
